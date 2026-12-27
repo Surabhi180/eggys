@@ -9,7 +9,7 @@ export const recipes = [
 ] as const;
 
 type State =
-  | { screen: "home" | "choose" | "ready" }
+  | { screen: "home" | "choose" | "ringing" | "ready" }
   | { screen: "running"; end: number }
   | { screen: "paused"; left: number };
 
@@ -20,7 +20,7 @@ function restore(): State {
     if (s?.screen === "running" && Number.isFinite(s.end)) return s;
     if (s?.screen === "paused" && Number.isFinite(s.left) && s.left > 0)
       return s;
-    if (s?.screen === "ready") return s;
+    if (s?.screen === "ready" || s?.screen === "ringing") return s;
   } catch {
     /* Storage may be disabled. */
   }
@@ -51,7 +51,7 @@ export function useTimer() {
     function tick() {
       const current = Date.now();
       if (state.screen === "running" && current >= state.end)
-        set({ screen: "ready" });
+        set({ screen: "ringing" });
       else update(current);
     }
     tick();
@@ -65,8 +65,13 @@ export function useTimer() {
 
   useEffect(() => {
     document.title =
-      (screen === "ready" ? "Eggs ready!" : seconds ? time : "Egg Timer") +
-      " · Eggys";
+      (screen === "ringing"
+        ? "Time’s up!"
+        : screen === "ready"
+          ? "Eggs ready!"
+          : seconds
+            ? time
+            : "Egg Timer") + " · Eggys";
   }, [screen, time, seconds]);
 
   function start(ms: number) {
@@ -79,7 +84,7 @@ export function useTimer() {
     if (state.screen === "paused") start(state.left);
     if (state.screen === "running") {
       const left = state.end - Date.now();
-      set(left > 0 ? { screen: "paused", left } : { screen: "ready" });
+      set(left > 0 ? { screen: "paused", left } : { screen: "ringing" });
     }
   }
 

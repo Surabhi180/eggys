@@ -92,7 +92,7 @@ export function useSounds(screen: string, seconds: number) {
   }, [screen, seconds, sound, ticking]);
 
   useEffect(() => {
-    if (!sound || screen !== "ready") return;
+    if (!sound || screen !== "ringing") return;
     let stop = bell();
     const interval = window.setInterval(() => {
       stop();

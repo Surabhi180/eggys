@@ -189,6 +189,9 @@ footer button {
     transform: translateY(-2px);
     background-color: #ffef96;
   }
+  footer button:hover {
+    transform: none;
+  }
   .start:hover {
     background: none;
     color: #a65104;

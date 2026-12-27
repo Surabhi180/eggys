@@ -30,7 +30,8 @@ function App() {
   const box = useRef<HTMLElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const active = screen === "running" || screen === "paused";
-  const collapsed = mini && screen !== "ready";
+  const ringing = screen === "ringing";
+  const collapsed = mini && !ringing;
 
   useEffect(() => {
     const el = box.current!;
@@ -43,7 +44,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (screen === "ready") minimize(false);
+    if (ringing) minimize(false);
     const el = box.current!;
     if (el.style.top)
       el.style.top =
@@ -51,11 +52,16 @@ function App() {
           0,
           Math.min(el.offsetTop, innerHeight - el.offsetHeight - 10),
         ) + "px";
-  }, [collapsed, screen]);
+  }, [collapsed, ringing, screen]);
 
   const mute = sound ? "Mute all sounds" : "Enable sounds";
   const tickLabel = ticking ? "Turn off ticking" : "Turn on ticking";
   const size = collapsed ? "Restore timer" : "Minimize timer";
+  const snooze = (
+    <button title="Snooze for 1 minute" onClick={() => start(60000)}>
+      SNOOZE
+    </button>
+  );
   const controls = (
     <>
       <button onClick={toggle}>
@@ -136,7 +142,7 @@ function App() {
       </header>
       {(!collapsed || active) && (
         <section
-          className={active ? "timer" : screen}
+          className={active || ringing ? "timer" : screen}
           key={active ? "timer" : screen}
         >
           {screen === "home" && (
@@ -175,38 +181,46 @@ function App() {
               </button>
             </>
           )}
-          {active && (
+          {(active || ringing) && (
             <>
               {!collapsed && (
                 <>
-                  <h1>
-                    {screen === "paused"
-                      ? "Timer paused"
-                      : "Your egg is ready in"}
+                  <h1 role={ringing ? "alert" : undefined}>
+                    {ringing
+                      ? "Time’s up!"
+                      : screen === "paused"
+                        ? "Timer paused"
+                        : "Your egg is ready in"}
                   </h1>
                   <img className={screen} src="/pot.png" alt="" />
                 </>
               )}
               <div role="timer">{time}</div>
-              <footer>{controls}</footer>
+              <footer>
+                {ringing ? (
+                  <>
+                    <button onClick={() => set({ screen: "ready" })}>
+                      DONE
+                    </button>
+                    {snooze}
+                  </>
+                ) : (
+                  controls
+                )}
+              </footer>
             </>
           )}
           {screen === "ready" && (
             <>
               <h1 role="alert">
-                Your eggs are
+                Your Eggs are
                 <br />
                 READY !!
               </h1>
               <img src="/ready.png" alt="" />
               <footer>
                 <button onClick={() => set({ screen: "home" })}>CLOSE</button>
-                <button
-                  title="Snooze for 1 minute"
-                  onClick={() => start(60000)}
-                >
-                  SNOOZE
-                </button>
+                {snooze}
               </footer>
             </>
           )}
