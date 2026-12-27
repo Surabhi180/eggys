@@ -4,11 +4,11 @@
 
 Eggys is a compact, illustrated egg timer for desktop and mobile browsers. Pick an egg, watch the pot count down, and listen for the kitchen bell. You can drag the timer around the page or shrink it to a small strip while you cook.
 
-**Try it in five seconds.** Select **Start → Test alarm · 5 sec**. When the bell rings, press **Done** to reveal the happy egg.
+**Boil the water before adding your eggs.** Select **Start**, then choose a preset as you add the eggs.
 
 <p align="center">
   <img src="docs/welcome.png" width="32%" alt="Welcome screen with the Start button">
-  <img src="docs/selection.png" width="32%" alt="Four illustrated cooking presets and the five-second alarm test">
+  <img src="docs/selection.png" width="32%" alt="Four illustrated cooking presets and a reminder to boil the water first">
   <img src="docs/countdown.png" width="32%" alt="Soft Boil countdown with Pause and Cancel controls">
 </p>
 

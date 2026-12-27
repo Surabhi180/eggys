@@ -176,9 +176,9 @@ function App() {
                   </button>
                 ))}
               </div>
-              <button className="test-alarm" onClick={() => start(5000)}>
-                Test alarm · 5 sec
-              </button>
+              <p className="cooking-note">
+                Boil the water before adding your eggs.
+              </p>
             </>
           )}
           {(active || ringing) && (

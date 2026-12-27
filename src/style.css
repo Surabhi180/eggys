@@ -218,11 +218,12 @@ button:active {
     transition: none;
   }
 }
-.test-alarm {
-  font-size: 6.5cqw;
-  padding: 1.2cqw 4cqw;
-  border-radius: 3cqw;
+.cooking-note {
+  margin: 0;
+  padding: 1cqw 2cqw;
+  font-size: 6.1cqw;
+  line-height: 1.25;
+  color: #594e36;
   background: #fff9b8cf;
-  text-decoration: underline;
-  text-underline-offset: .1em;
+  border-radius: 1cqw;
 }
