@@ -129,7 +129,7 @@ img {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   width: 94%;
-  row-gap: 4cqw;
+  row-gap: 1cqw;
 }
 .grid button {
   font-size: 10.3cqw;
@@ -139,7 +139,7 @@ img {
 }
 .grid img {
   width: 39cqw;
-  height: 40cqw;
+  height: 36cqw;
   margin: 0 auto 1cqw;
 }
 .timer img {
@@ -214,4 +214,12 @@ button:active {
     animation: none !important;
     transition: none;
   }
+}
+.test-alarm {
+  font-size: 6.5cqw;
+  padding: 1.2cqw 4cqw;
+  border-radius: 3cqw;
+  background: #fff9b8cf;
+  text-decoration: underline;
+  text-underline-offset: .1em;
 }

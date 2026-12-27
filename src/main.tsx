@@ -1,12 +1,31 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Maximize2, Minus, Volume2, VolumeX, ArrowLeft } from "lucide-react";
+import {
+  AlarmClock,
+  AlarmClockOff,
+  Maximize2,
+  Minus,
+  Volume2,
+  VolumeX,
+  ArrowLeft,
+} from "lucide-react";
 import "@fontsource/jolly-lodger/latin-400.css";
 import { recipes, useTimer } from "./timer";
 import "./style.css";
 
 function App() {
-  const { screen, time, sound, start, toggle, set, toggleSound } = useTimer();
+  const {
+    screen,
+    time,
+    sound,
+    start,
+    toggle,
+    set,
+    toggleSound,
+    ticking,
+    toggleTicking,
+    feedback,
+  } = useTimer();
   const [mini, minimize] = useState(false);
   const box = useRef<HTMLElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
@@ -34,7 +53,8 @@ function App() {
         ) + "px";
   }, [collapsed, screen]);
 
-  const mute = sound ? "Mute alarm" : "Enable alarm";
+  const mute = sound ? "Mute all sounds" : "Enable sounds";
+  const tickLabel = ticking ? "Turn off ticking" : "Turn on ticking";
   const size = collapsed ? "Restore timer" : "Minimize timer";
   const controls = (
     <>
@@ -52,7 +72,12 @@ function App() {
     </>
   );
   return (
-    <main ref={box} className={collapsed ? "mini" : ""} aria-label="Egg Timer">
+    <main
+      onClickCapture={feedback}
+      ref={box}
+      className={collapsed ? "mini" : ""}
+      aria-label="Egg Timer"
+    >
       <header
         onPointerDown={(e) => {
           if (e.button !== 0 || (e.target as Element).closest("button")) return;
@@ -89,7 +114,16 @@ function App() {
           </button>
         )}
         <span>Egg Timer &gt;</span>
-        <button title={mute} aria-label={mute} onClick={toggleSound}>
+        {active && sound && (
+          <button
+            title={tickLabel}
+            aria-label={tickLabel}
+            onClick={toggleTicking}
+          >
+            {ticking ? <AlarmClock /> : <AlarmClockOff />}
+          </button>
+        )}
+        <button data-mute title={mute} aria-label={mute} onClick={toggleSound}>
           {sound ? <Volume2 /> : <VolumeX />}
         </button>
         <button
@@ -136,6 +170,9 @@ function App() {
                   </button>
                 ))}
               </div>
+              <button className="test-alarm" onClick={() => start(5000)}>
+                Test alarm · 5 sec
+              </button>
             </>
           )}
           {active && (

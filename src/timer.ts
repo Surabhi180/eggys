@@ -1,3 +1,4 @@
+import { useSounds } from "./sound";
 import { useEffect, useState } from "react";
 
 export const recipes = [
@@ -26,38 +27,9 @@ function restore(): State {
   return { screen: "home" };
 }
 
-let audio: AudioContext | undefined;
-function unlock() {
-  try {
-    audio ??= new AudioContext();
-    void audio.resume().catch(() => {});
-  } catch {
-    /* Visual alarm still works. */
-  }
-}
-
-function ring() {
-  if (audio?.state !== "running") return;
-  const tone = audio.createOscillator();
-  const volume = audio.createGain();
-  const t = audio.currentTime;
-  tone.frequency.value = 880;
-  volume.gain.value = 0;
-  for (const offset of [0, 0.23, 0.46]) {
-    volume.gain.setValueAtTime(0, t + offset);
-    volume.gain.linearRampToValueAtTime(0.2, t + offset + 0.015);
-    volume.gain.exponentialRampToValueAtTime(0.0001, t + offset + 0.2);
-  }
-  tone.connect(volume).connect(audio.destination);
-  tone.start();
-  tone.stop(t + 0.68);
-  return () => tone.disconnect();
-}
-
 export function useTimer() {
   const [state, set] = useState<State>(restore);
   const [now, update] = useState(Date.now);
-  const [sound, enable] = useState(true);
   const { screen } = state;
   const remaining =
     state.screen === "running"
@@ -97,20 +69,7 @@ export function useTimer() {
       " · Eggys";
   }, [screen, time, seconds]);
 
-  useEffect(() => {
-    if (screen !== "ready" || !sound) return;
-    let stop = ring();
-    const interval = window.setInterval(() => {
-      stop = ring();
-    }, 2200);
-    return () => {
-      clearInterval(interval);
-      stop?.();
-    };
-  }, [screen, sound]);
-
   function start(ms: number) {
-    unlock();
     const current = Date.now();
     update(current);
     set({ screen: "running", end: current + ms });
@@ -127,13 +86,9 @@ export function useTimer() {
   return {
     screen,
     time,
-    sound,
     start,
     toggle,
     set,
-    toggleSound() {
-      unlock();
-      enable(!sound);
-    },
+    ...useSounds(screen, seconds),
   };
 }

@@ -8,3 +8,6 @@ Use Node.js 22.12+ or 24. Run `npm ci`, then `npm run dev`. Run `npm run build` 
 Select Start, then choose Normal (8 min), Hard (12 min), Soft (6 min) or Poached (4 min). Timings are adjustable in src/timer.ts. Drag the title bar to move the window. The minus button collapses it inside the page. Snooze adds one minute.
 
 Keep the tab open and the device awake for the alarm. The timer restores from local storage, but browser audio policies can require interaction after a reload. Background tabs can delay alerts. Use one tab at a time.
+
+The speaker toggles all sounds. During a countdown, use the clock to switch ticking on or off while keeping the bell and button sounds. Both preferences are saved locally.
+Use **Start → Test alarm · 5 sec** to try the countdown and see the ready screen.
